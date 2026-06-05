@@ -1,32 +1,31 @@
 services:
-  # ── Backend: FastAPI Web Service ──────────────────────────────────────
+  # ── Backend: FastAPI Web Service (native Python — supports free plan) ──
   - type: web
     name: swift-ats-backend
-    runtime: docker
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    runtime: python
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     plan: free
     healthCheckPath: /health
     envVars:
       - key: MONGODB_URL
-        sync: false          # you will paste the Atlas URI in the Render dashboard
+        sync: false
       - key: DATABASE_NAME
         value: swift_ats
       - key: SECRET_KEY
-        generateValue: true  # Render auto-generates a secure random value
+        generateValue: true
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
         value: "480"
       - key: UPLOAD_DIR
         value: uploads
       - key: FRONTEND_URL
-        sync: false          # fill in after deploying the static site
+        sync: false
 
-  # ── Frontend: Static Site ─────────────────────────────────────────────
+  # ── Frontend: Static Site (always free) ───────────────────────────────
   - type: web
     name: swift-ats-frontend
     runtime: static
     staticPublishPath: ./frontend
-    plan: free
     headers:
       - path: /*
         name: Cache-Control

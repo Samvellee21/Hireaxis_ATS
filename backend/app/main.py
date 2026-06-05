@@ -57,6 +57,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+os.makedirs(settings.upload_dir, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=settings.upload_dir), name="uploads")
 
 app.include_router(auth.router,       prefix="/api/auth",       tags=["Auth"])

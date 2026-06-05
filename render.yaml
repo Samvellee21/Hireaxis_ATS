@@ -1,0 +1,37 @@
+services:
+  # ── Backend: FastAPI Web Service ──────────────────────────────────────
+  - type: web
+    name: swift-ats-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URL
+        sync: false          # you will paste the Atlas URI in the Render dashboard
+      - key: DATABASE_NAME
+        value: swift_ats
+      - key: SECRET_KEY
+        generateValue: true  # Render auto-generates a secure random value
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "480"
+      - key: UPLOAD_DIR
+        value: uploads
+      - key: FRONTEND_URL
+        sync: false          # fill in after deploying the static site
+
+  # ── Frontend: Static Site ─────────────────────────────────────────────
+  - type: web
+    name: swift-ats-frontend
+    runtime: static
+    staticPublishPath: ./frontend
+    plan: free
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

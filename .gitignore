@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+backend_venv_old/
+backend/backend_venv_old/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+frontend-react/node_modules/
+
+# Environment
+.env
+!.env.example
+
+# Uploads
+backend/uploads/
+uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# History (VS Code extension)
+.history/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# MongoDB
+*.lock
+
+# Logs
+*.log

@@ -1,4 +1,4 @@
-// Swift ATS — Entry point
+// HireAxis ATS — Entry point
 // Imports all modules, registers window-callable functions (needed for
 // inline onclick handlers in HTML template strings), and boots the app.
 

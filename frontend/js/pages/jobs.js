@@ -48,7 +48,7 @@ export function refreshJobList() {
         const recruiterNames = (j.recruiterIds||[]).map(id=>(users.find(u=>u.id===id)||{}).name).filter(Boolean).join(', ') || 'Unassigned';
         return `<div class="job-card" onclick="openJob('${j.id}')">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <div><div class="job-card-title">${j.title}</div><div style="font-size:11px;color:var(--accent2);font-weight:500;margin-top:1px">${j.company||'Spritle Software'}</div></div>
+            <div><div class="job-card-title">${j.title}</div><div style="font-size:11px;color:var(--accent2);font-weight:500;margin-top:1px">${j.company||'HireAxis'}</div></div>
             ${jobStatusBadge(j.status)}
           </div>
           <div style="font-size:12px;color:var(--text3);margin-top:5px">${j.department} · ${j.positionType||'New'}${j.positionType==='Replacement'&&j.replacingEmployee?' <span style="color:var(--amber)">· Replacing: '+j.replacingEmployee+'</span>':''}${(j.openings||1)>1?' · '+(j.openings)+' openings':''}</div>
@@ -98,12 +98,12 @@ export async function openJob(id) {
       const tth = calcTTH(j);
       openModal(`
     <div class="modal-header">
-      <div><div class="modal-title">${j.title}</div><div style="color:var(--accent2);font-size:12px;font-weight:500;margin-top:1px">${j.company||'Spritle Software'}</div></div>
+      <div><div class="modal-title">${j.title}</div><div style="color:var(--accent2);font-size:12px;font-weight:500;margin-top:1px">${j.company||'HireAxis'}</div></div>
       <div style="display:flex;gap:8px;align-items:center">${jobStatusBadge(j.status)}<button class="close-btn" onclick="closeModal()">✕</button></div>
     </div>
     <div class="modal-body">
       <div class="detail-grid">
-        <div class="detail-item"><div class="detail-label">Company</div><div class="detail-value">${j.company||'Spritle Software'}</div></div>
+        <div class="detail-item"><div class="detail-label">Company</div><div class="detail-value">${j.company||'HireAxis'}</div></div>
         <div class="detail-item"><div class="detail-label">Hiring Manager</div><div class="detail-value">${j.hiringManager||'—'}</div></div>
         <div class="detail-item"><div class="detail-label">Position Type</div><div class="detail-value">${j.positionType||'New'}${(j.openings||1)>1?' ('+j.openings+' openings)':''}</div></div>
         ${j.positionType==='Replacement'&&j.replacingEmployee?`<div class="detail-item"><div class="detail-label">Replacing</div><div class="detail-value" style="color:var(--amber)">${j.replacingEmployee}</div></div>`:''}
@@ -158,7 +158,7 @@ export async function openAddJob(editId) {
       <div class="section-sep"><div class="section-sep-line"></div><div class="section-sep-text">Basic Info</div><div class="section-sep-line"></div></div>
       <div class="input-row">
         <div class="form-group"><div class="label">Job Title *</div><input class="input" id="jb-title" placeholder="e.g. Senior React Developer" value="${v('title')}"></div>
-        <div class="form-group"><div class="label">Company / Client *</div><input class="input" id="jb-company" placeholder="Spritle Software" value="${v('company','Spritle Software')}"></div>
+        <div class="form-group"><div class="label">Company / Client *</div><input class="input" id="jb-company" placeholder="HireAxis" value="${v('company','HireAxis')}"></div>
       </div>
       <div class="input-row">
         <div class="form-group"><div class="label">Department *</div><select class="select" id="jb-dept">${['Tech','HR','Sales','Finance','Operations','Marketing'].map(d=>`<option ${v('department')===d?'selected':''}>${d}</option>`).join('')}</select></div>

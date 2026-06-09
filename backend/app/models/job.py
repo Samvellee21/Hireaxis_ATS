@@ -18,7 +18,7 @@ class StatusHistory(BaseModel):
 
 class JobCreate(BaseModel):
     title: str
-    company: str = "Spritle Software"
+    company: str = "HireAxis"
     department: str
     hiringManager: Optional[str] = None
     positionType: str = "New"

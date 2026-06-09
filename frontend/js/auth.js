@@ -26,7 +26,7 @@ export async function doLogin() {
   } catch (err) {
     showLoginErr(err.message || 'Incorrect email or password.');
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = 'Sign in to Swift ATS'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Sign in to HireAxis ATS'; }
   }
 }
 

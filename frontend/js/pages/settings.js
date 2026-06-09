@@ -29,11 +29,11 @@ export function renderSettings() {
         </div>
       </div>
       <div class="card">
-        <div class="card-header"><span class="fw-600">About Swift ATS</span></div>
+        <div class="card-header"><span class="fw-600">About HireAxis ATS</span></div>
         <div class="card-body" style="font-size:13px;color:var(--text2);line-height:1.8">
           <div><strong style="color:var(--text)">Version:</strong> 3.0.0 — Full RBAC + Jobs + Interviews + Naukri + Email</div>
           <div><strong style="color:var(--text)">Backend:</strong> FastAPI + MongoDB</div>
-          <div><strong style="color:var(--text)">Built by:</strong> Spritle Software</div>
+          <div><strong style="color:var(--text)">Built by:</strong> HireAxis</div>
         </div>
       </div>
     </div>`);
@@ -67,6 +67,6 @@ export async function exportCSV() {
         const csv=[h.join(','),...rows].join('\n');
         const a=document.createElement('a');
         a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
-        a.download='spritle_ats_export.csv'; a.click(); notify('CSV exported');
+        a.download='hireaxis_ats_export.csv'; a.click(); notify('CSV exported');
       } catch(e){notify(e.message,'error');}
     }

@@ -3,7 +3,7 @@ version: "3.9"
 services:
   mongo:
     image: mongo:6
-    container_name: swift_ats_mongo
+    container_name: hireaxis_ats_mongo
     restart: unless-stopped
     ports:
       - "27017:27017"
@@ -12,13 +12,13 @@ services:
 
   backend:
     build: ./backend
-    container_name: swift_ats_backend
+    container_name: hireaxis_ats_backend
     restart: unless-stopped
     ports:
       - "8000:8000"
     environment:
       - MONGODB_URL=mongodb://mongo:27017
-      - DATABASE_NAME=swift_ats
+      - DATABASE_NAME=hireaxis_ats
       - SECRET_KEY=change-this-secret-in-production
       - ACCESS_TOKEN_EXPIRE_MINUTES=480
       - UPLOAD_DIR=uploads

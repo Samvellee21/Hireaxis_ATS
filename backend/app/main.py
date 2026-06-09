@@ -15,8 +15,8 @@ async def _seed_admin():
         import time
         await db.users.insert_one({
             "name": "Admin",
-            "email": "admin@swiftats.com",
-            "password_hash": hash_password("admin123"),
+            "email": "admin@hireaxis.com",
+            "password_hash": hash_password("HireAxis@123"),
             "role": "admin",
             "active": True,
             "created": time.time() * 1000
@@ -31,7 +31,7 @@ async def lifespan(app: FastAPI):
     await close_db()
 
 app = FastAPI(
-    title="Swift ATS - Spritle Software",
+    title="HireAxis ATS",
     description="Applicant Tracking System REST API",
     version="1.0.0",
     lifespan=lifespan,
@@ -70,7 +70,7 @@ app.include_router(email_hub.router,  prefix="/api/email",      tags=["Email Hub
 
 @app.get("/", tags=["Health"])
 async def root():
-    return {"status": "ok", "app": "Swift ATS", "version": "1.0.0"}
+    return {"status": "ok", "app": "HireAxis ATS", "version": "1.0.0"}
 
 @app.get("/health", tags=["Health"])
 async def health():

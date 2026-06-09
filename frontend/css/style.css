@@ -511,7 +511,7 @@ h5 {
   margin-bottom: 40px;
 }
 
-.spritle-logo-login {
+.hireaxis-logo-login {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -519,7 +519,7 @@ h5 {
   margin-bottom: 12px;
 }
 
-.spritle-icon-login {
+.hireaxis-icon-login {
   width: 52px;
   height: 52px;
   border-radius: 16px;
@@ -603,7 +603,7 @@ h5 {
   gap: 10px;
 }
 
-.logo-spritle {
+.logo-hireaxis {
   background: linear-gradient(135deg, var(--accent), var(--accent2));
   border-radius: 9px;
   padding: 6px 10px;
@@ -777,7 +777,7 @@ h5 {
   font-weight: 700;
 }
 
-.topbar-spritle {
+.topbar-hireaxis {
   font-size: 11px;
   color: var(--text3);
   border-left: 1px solid var(--border);
@@ -1514,7 +1514,7 @@ tbody td {
 @media (max-width: 1024px) {
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
   .dash-grid { grid-template-columns: 1fr; }
-  .topbar-spritle { display: none; }
+  .topbar-hireaxis { display: none; }
 }
 
 /* ---- Mobile (≤ 768px) ---- */

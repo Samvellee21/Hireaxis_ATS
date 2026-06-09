@@ -1,4 +1,4 @@
-// Swift ATS — PDF / DOCX / TXT reader
+// HireAxis ATS — PDF / DOCX / TXT reader
 // Non-module script: depends on pdfjsLib and mammoth from CDN.
 // Exposes waitForParsers() and readAnyFile() on window.
 

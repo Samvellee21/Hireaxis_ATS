@@ -5,7 +5,7 @@ from datetime import date
 import time
 
 MONGO_URL = "mongodb://localhost:27017"
-DB_NAME = "swift_ats"
+DB_NAME = "hireaxis_ats"
 
 def hash_pw(password):
     return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
@@ -22,8 +22,8 @@ async def seed():
 
     admin_result = await db.users.insert_one({
         "name": "Admin User",
-        "email": "admin@spritle.com",
-        "password_hash": hash_pw("Admin@123"),
+        "email": "admin@hireaxis.com",
+        "password_hash": hash_pw("HireAxis@123"),
         "role": "admin",
         "active": True,
         "created": time.time() * 1000
@@ -32,7 +32,7 @@ async def seed():
 
     rec_result = await db.users.insert_one({
         "name": "Priya Nair",
-        "email": "recruiter@spritle.com",
+        "email": "recruiter@hireaxis.com",
         "password_hash": hash_pw("Recruiter@123"),
         "role": "recruiter",
         "active": True,
@@ -44,7 +44,7 @@ async def seed():
 
     job1 = await db.jobs.insert_one({
         "title": "Senior React Developer",
-        "company": "Spritle Software",
+        "company": "HireAxis",
         "department": "Tech",
         "hiringManager": "Rajan Kumar",
         "positionType": "New",
@@ -93,14 +93,14 @@ async def seed():
     ])
 
     await db.activity_log.insert_one({
-        "msg": "Swift ATS initialized by Admin",
+        "msg": "HireAxis ATS initialized by Admin",
         "user": "Admin User",
         "time": time.time() * 1000
     })
 
     client.close()
     print("Seed complete.")
-    print("Admin:     admin@spritle.com     / Admin@123")
-    print("Recruiter: recruiter@spritle.com / Recruiter@123")
+    print("Admin:     admin@hireaxis.com     / HireAxis@123")
+    print("Recruiter: recruiter@hireaxis.com / Recruiter@123")
 
 asyncio.run(seed())

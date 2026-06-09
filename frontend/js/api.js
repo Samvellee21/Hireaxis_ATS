@@ -1,4 +1,4 @@
-// Swift ATS — API layer
+// HireAxis ATS — API layer
 // All HTTP calls to the FastAPI backend. No DOM access here.
 
 const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')

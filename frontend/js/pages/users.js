@@ -39,7 +39,7 @@ export function openAddUser() {
     <div class="modal-body">
       <div class="input-row">
         <div class="form-group"><div class="label">Full Name *</div><input class="input" id="nu-name" placeholder="Jane Smith"></div>
-        <div class="form-group"><div class="label">Email *</div><input class="input" id="nu-email" type="email" placeholder="jane@spritle.com"></div>
+        <div class="form-group"><div class="label">Email *</div><input class="input" id="nu-email" type="email" placeholder="jane@hireaxis.com"></div>
       </div>
       <div class="input-row">
         <div class="form-group"><div class="label">Password * (min 6 chars)</div><input class="input" id="nu-pass" type="password" placeholder="••••••••"></div>

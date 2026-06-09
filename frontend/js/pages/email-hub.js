@@ -92,7 +92,7 @@ export function prefillEmailCandidate() {
       if(!c) return;
       const jobs=S.jobs||[];
       const job=jobs.find(j=>j.id===c.jobId);
-      const replacements={name:c.name,role:c.role||'',company:job?.company||'Spritle Software',ctc:c.ctcExpected||'—',date:'[Date]',datetime:'[Date & Time]',round:'[Round]',interviewer:'[Interviewer]',recruiter:currentUser.name};
+      const replacements={name:c.name,role:c.role||'',company:job?.company||'HireAxis',ctc:c.ctcExpected||'—',date:'[Date]',datetime:'[Date & Time]',round:'[Round]',interviewer:'[Interviewer]',recruiter:currentUser.name};
       ['em-subject','em-body'].forEach(id=>{const el=document.getElementById(id);if(el)Object.entries(replacements).forEach(([k,v])=>{el.value=el.value.replace(new RegExp('{'+k+'}','g'),v||'');});});
     }
 

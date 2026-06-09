@@ -4,7 +4,7 @@ from functools import lru_cache
 
 class Settings(BaseSettings):
     mongodb_url: str = Field(default="mongodb://localhost:27017")
-    database_name: str = Field(default="swift_ats")
+    database_name: str = Field(default="hireaxis_ats")
     secret_key: str = Field(default="dev-secret-change-in-prod")
     access_token_expire_minutes: int = Field(default=480)
     smtp_host: str = Field(default="")

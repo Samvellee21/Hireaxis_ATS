@@ -1,6 +1,6 @@
-# Swift ATS — Applicant Tracking System
+# HireAxis ATS — Applicant Tracking System
 
-An internal Applicant Tracking System built for **Spritle Software**. Manages the full recruitment lifecycle — job requisitions, candidates, interview rounds, offers, and reporting.
+An internal Applicant Tracking System built for **HireAxis**. Manages the full recruitment lifecycle — job requisitions, candidates, interview rounds, offers, and reporting.
 
 ---
 
@@ -44,7 +44,7 @@ An internal Applicant Tracking System built for **Spritle Software**. Manages th
 
 ```bash
 git clone <your-repo-url>
-cd swift-ats/backend
+cd hireaxis-ats/backend
 
 python -m venv .venv
 # Windows
@@ -90,7 +90,7 @@ Backend available at `http://localhost:8000`. Open `frontend/index.html` in your
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `MONGODB_URL` | `mongodb://localhost:27017` | MongoDB connection string |
-| `DATABASE_NAME` | `swift_ats` | Database name |
+| `DATABASE_NAME` | `hireaxis_ats` | Database name |
 | `SECRET_KEY` | `dev-secret-...` | JWT signing key — **change in production** |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | `480` | Token TTL (8 hours) |
 | `SMTP_HOST` | _(empty)_ | SMTP server — email is skipped if not set |
@@ -105,7 +105,7 @@ Backend available at `http://localhost:8000`. Open `frontend/index.html` in your
 ## Project Structure
 
 ```
-swift-ats/
+hireaxis-ats/
 ├── README.md
 ├── .gitignore
 ├── docker-compose.yml
@@ -152,4 +152,4 @@ swift-ats/
 
 ---
 
-Built by **Spritle Software**
+Built by **HireAxis**

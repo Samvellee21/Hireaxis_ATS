@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireAxis ATS — HireAxis</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Set window._BACKEND_URL to your Render backend URL for production -->
+  <script>window._BACKEND_URL = 'https://hireaxis-ats-backend.onrender.com';</script>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-page">
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="hireaxis-logo-login">
+          <div class="hireaxis-icon-login">
+            <!-- Spritle "S" SVG mark -->
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="5" y="22" font-family="Syne,sans-serif" font-weight="800" font-size="22" fill="white">S</text>
+            </svg>
+          </div>
+          <div class="login-brand-block">
+            <div class="login-brand-name">Swift<span>ATS</span></div>
+            <div class="login-tagline">by HireAxis</div>
+          </div>
+        </div>
+      </div>
+      <div class="login-title">Welcome back</div>
+      <div id="login-err" class="login-err hidden" style="margin-bottom:16px"></div>
+      <div class="flex flex-col gap-3">
+        <div class="form-group">
+          <div class="label">Email address</div><input type="email" id="login-email" class="input"
+            placeholder="Enter your email" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <div class="label">Password</div><input type="password" id="login-pass" class="input" placeholder="••••••••"
+            autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary w-full" style="margin-top:6px;padding:12px;font-size:14px"
+          onclick="doLogin()">Sign in to HireAxis ATS</button>
+      </div>
+      <div style="margin-top:20px;text-align:center">
+        <button onclick="document.getElementById('reset-helper').classList.toggle('hidden')"
+          style="background:none;border:none;color:var(--text3);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;">Can't
+          sign in? Reset access</button>
+      </div>
+      <div id="reset-helper" class="hidden"
+        style="margin-top:12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px;font-size:12px;color:var(--text2);line-height:1.7">
+        <div style="font-weight:600;color:var(--text);margin-bottom:6px">⚠ Reset Access</div>
+        This will clear all data and restore default accounts.
+        <button class="btn btn-danger btn-sm w-full" style="margin-top:10px" onclick="hardReset()">Clear all data &
+          reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="hidden">
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-hireaxis">S</div>
+        <div>
+          <div class="logo-text">Swift<span>ATS</span></div>
+          <div class="logo-sub">HireAxis</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <!-- Admin-only section -->
+        <div id="nav-admin-group">
+          <div class="nav-label">Overview</div>
+          <button class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+            </svg>Dashboard
+          </button>
+          <button class="nav-item" onclick="showPage('reports')" id="nav-reports">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>Reports & Analytics
+          </button>
+        </div>
+        <div class="nav-label">Recruiting</div>
+        <button class="nav-item" onclick="showPage('jobs')" id="nav-jobs">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2" />
+            <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+          </svg>Job Requisitions
+        </button>
+        <button class="nav-item" onclick="showPage('candidates')" id="nav-candidates">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 00-3-3.87" />
+            <path d="M16 3.13a4 4 0 010 7.75" />
+          </svg>Candidates
+        </button>
+        <button class="nav-item" onclick="showPage('interviews')" id="nav-interviews">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+          </svg>Interviews
+        </button>
+        <button class="nav-item" onclick="showPage('pipeline')" id="nav-pipeline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>Pipeline Board
+        </button>
+        <button class="nav-item" onclick="showPage('upload')" id="nav-upload">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>Upload Resumes
+        </button>
+        <button class="nav-item" onclick="showPage('jd-match')" id="nav-jd-match">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+          </svg>JD Matching
+        </button>
+        <button class="nav-item" onclick="showPage('interview-gen')" id="nav-interview-gen">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>Q&A Generator
+        </button>
+        <div class="nav-label">Integrations</div>
+        <button class="nav-item" onclick="showPage('naukri')" id="nav-naukri" style="color:var(--orange)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+          </svg>Naukri Connect
+          <div id="naukri-nav-dot"
+            style="display:none;width:6px;height:6px;border-radius:50%;background:var(--green);margin-left:auto;flex-shrink:0">
+          </div>
+        </button>
+        <button class="nav-item" onclick="showPage('email-hub')" id="nav-email-hub">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>Email Hub
+        </button>
+        <div id="nav-admin-section" class="hidden">
+          <div class="nav-label">Admin</div>
+          <button class="nav-item" onclick="showPage('users')" id="nav-users">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>User Management
+          </button>
+          <button class="nav-item" onclick="showPage('settings')" id="nav-settings">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14" />
+            </svg>Settings
+          </button>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div style="padding:8px 10px;display:flex;align-items:center;gap:6px;margin-bottom:4px">
+          <img src="https://www.hireaxis.com/favicon.ico" width="14" height="14" style="border-radius:2px;opacity:0.5"
+            onerror="this.style.display='none'">
+          <span style="font-size:10px;color:var(--text3)">Powered by HireAxis</span>
+        </div>
+        <div class="user-pill" onclick="doLogout()" title="Sign out">
+          <div class="avatar" id="sidebar-avatar">A</div>
+          <div class="user-info">
+            <div class="user-name" id="sidebar-name">Admin</div>
+            <div class="user-role-label" id="sidebar-role">Administrator</div>
+          </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="color:var(--text3);flex-shrink:0">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="topbar">
+        <button class="mob-menu-btn" onclick="openSidebar()" aria-label="Open menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="topbar-left">
+          <div class="topbar-title" id="page-title">Dashboard</div>
+          <div class="topbar-hireaxis">HireAxis ATS</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px" id="topbar-actions"></div>
+      </div>
+      <div class="page-content" id="page-content"></div>
+    </div>
+  </div>
+  <div id="modals"></div>
+  <div id="notifs"></div>
+
+  <div id="modals"></div>
+  <div id="notifs"></div>
+
+  <!-- PDF.js — text extraction from PDF files -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- mammoth.js — text extraction from DOCX/DOC files -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <!-- PDF/DOCX reader (non-module, wraps CDN globals) -->
+  <script src="js/resume-reader.js"></script>
+  <!-- App entry point (ES module) -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
